@@ -1,57 +1,8 @@
 <x-app-layout>
-    <x-slot name="header">
-        <div class="flex items-center justify-between">
-            <h2 class="text-xl font-semibold text-gray-800">Barang Hilang dan Temuan</h2>
-            <a href="{{ route('laporan.create') }}" class="rounded-md bg-gray-800 px-4 py-2 text-sm text-white">
-                Buat Laporan
-            </a>
-        </div>
-    </x-slot>
-
-    <div class="py-12">
-        <div class="mx-auto max-w-7xl sm:px-6 lg:px-8">
-            @if (session('success'))
-                <div class="mb-4 rounded-md bg-green-100 p-4 text-green-800">{{ session('success') }}</div>
-            @endif
-
-            <form method="GET" class="mb-6 flex flex-wrap gap-3">
-                <input name="q" value="{{ request('q') }}" placeholder="Cari nama barang"
-                    class="rounded-md border-gray-300 text-sm" />
-                <select name="type" class="rounded-md border-gray-300 text-sm">
-                    <option value="">Semua Jenis</option>
-                    <option value="hilang" @selected(request('type') === 'hilang')>Kehilangan</option>
-                    <option value="ditemukan" @selected(request('type') === 'ditemukan')>Menemukan</option>
-                </select>
-                <button class="rounded-md bg-gray-800 px-4 text-sm text-white">Cari</button>
-            </form>
-
-            <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                @forelse ($reports as $report)
-                    <a href="{{ route('laporan.show', $report) }}"
-                       class="overflow-hidden rounded-lg bg-white shadow-sm transition hover:shadow-md">
-                        <img src="{{ $report->photoUrl() }}" alt="Foto {{ $report->item_name }}"
-                             class="h-44 w-full bg-gray-100 object-cover" loading="lazy" />
-                        <div class="p-4">
-                            <span @class([
-                                'rounded-full px-2 py-1 text-xs',
-                                'bg-red-100 text-red-800' => $report->report_type === 'hilang',
-                                'bg-green-100 text-green-800' => $report->report_type === 'ditemukan',
-                            ])>{{ config('items.types')[$report->report_type] }}</span>
-
-                            <h3 class="mt-2 font-semibold text-gray-900">{{ $report->item_name }}</h3>
-                            <p class="text-sm text-gray-600">{{ $report->location }}</p>
-                            <p class="mt-1 text-xs text-gray-500">
-                                {{ $report->event_date->format('d/m/Y') }} &middot;
-                                {{ config('items.categories')[$report->category] }}
-                            </p>
-                        </div>
-                    </a>
-                @empty
-                    <p class="col-span-full py-10 text-center text-gray-500">Belum ada laporan.</p>
-                @endforelse
-            </div>
-
-            <div class="mt-6">{{ $reports->links() }}</div>
-        </div>
-    </div>
+    <x-slot name="header"><div class="lf-head-flex"><div><div class="lf-eyebrow">DIREKTORI BARANG</div><h1>Barang hilang & temuan</h1><p>Cari barang berdasarkan nama atau jenis laporan.</p></div><a class="lf-button" href="{{ auth()->check() ? route('laporan.create') : route('login') }}">+ Buat Laporan</a></div></x-slot>
+    <form method="GET" action="{{ route('laporan.index') }}" class="lf-panel lf-filter"><div class="lf-search"><label for="q">Nama barang</label><input id="q" name="q" value="{{ request('q') }}" placeholder="Misalnya: dompet hitam" maxlength="120"></div><div><label for="type">Jenis laporan</label><select id="type" name="type"><option value="">Semua jenis</option><option value="hilang" @selected(request('type')==='hilang')>Kehilangan</option><option value="ditemukan" @selected(request('type')==='ditemukan')>Menemukan</option></select></div><button class="lf-button" type="submit">Cari Barang</button>@if(request()->filled('q') || request()->filled('type'))<a class="lf-button lf-outline" href="{{ route('laporan.index') }}">Reset</a>@endif</form>
+    <p class="lf-results">{{ $reports->total() }} laporan ditemukan</p>
+    <div class="lf-grid">@forelse($reports as $report)
+        <a class="lf-report-card" href="{{ route('laporan.show',$report) }}"><img class="lf-report-image" src="{{ $report->photoUrl() }}" alt="Foto {{ $report->item_name }}" loading="lazy"><div class="lf-card-content"><div class="lf-badges"><span class="lf-badge {{ $report->report_type==='hilang' ? 'lf-lost':'lf-found' }}">{{ config('items.types')[$report->report_type] }}</span><span class="lf-badge {{ !$report->verified_at ? 'lf-pending' : '' }}">{{ !$report->verified_at ? 'Menunggu verifikasi' : ($report->status==='returned' ? 'Dikembalikan' : 'Terbuka') }}</span></div><h3>{{ $report->item_name }}</h3><p class="lf-meta">{{ $report->category?->name ?? 'Lainnya' }} · {{ $report->event_date->format('d/m/Y') }}</p><p class="lf-meta">Lokasi: {{ $report->location }}</p><div class="lf-card-link">Lihat rincian barang →</div></div></a>
+    @empty <div class="lf-panel lf-empty"><h3>Belum ada laporan</h3><p>{{ request()->filled('q') || request()->filled('type') ? 'Coba kata kunci atau jenis laporan lain.' : 'Laporan yang sudah diverifikasi akan muncul di sini.' }}</p></div> @endforelse</div><div class="lf-section-gap">{{ $reports->links() }}</div>
 </x-app-layout>

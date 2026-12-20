@@ -1,11 +1,1 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="utf-8">
-    <title>panduan</title>
-</head>
-<body>
-    <h1>Lost and Found Kampus</h1>
-    <p>masjid bagus.</p>
-</body>
-</html>
+<x-app-layout><x-slot name="header"><div class="lf-eyebrow">INFORMASI</div><h1>Panduan penggunaan</h1><p>Alur melapor dan mengajukan klaim barang.</p></x-slot><section class="lf-panel lf-prose"><h2>Melaporkan barang</h2><ol><li>Masuk atau daftar akun.</li><li>Pilih Buat Laporan dan jenis kehilangan atau temuan.</li><li>Isi informasi barang, lokasi, tanggal dan kontak. Tambahkan foto bila tersedia.</li><li>Kirim laporan dan tunggu verifikasi petugas.</li></ol><div class="lf-form-section"><h2>Mengajukan klaim</h2><ol><li>Cari laporan temuan dan buka rinciannya.</li><li>Masuk, lalu ajukan klaim dengan bukti kepemilikan.</li><li>Tunggu keputusan petugas. Jika disetujui, barang ditandai telah dikembalikan.</li></ol></div></section></x-app-layout>

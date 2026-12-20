@@ -22,6 +22,8 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
+        'phone',
     ];
 
     /**
@@ -46,6 +48,11 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+    public function isPetugas(): bool
+    {
+        return $this->role === 'petugas';
+    }
+
     public function itemReports(): \Illuminate\Database\Eloquent\Relations\HasMany
 {
     return $this->hasMany(ItemReport::class);

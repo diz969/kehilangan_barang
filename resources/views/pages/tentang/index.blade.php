@@ -1,11 +1,1 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="utf-8">
-    <title>Tentang</title>
-</head>
-<body>
-    <h1>Lost and Found Kampus</h1>
-    <p>Tempat lapor barang hilang dan barang temuan.</p>
-</body>
-</html>
+<x-app-layout><x-slot name="header"><div class="lf-eyebrow">INFORMASI</div><h1>Tentang Lost & Found</h1><p>Layanan barang hilang dan temuan di lingkungan kampus.</p></x-slot><section class="lf-panel lf-prose"><h2>Temukan kembali barang Anda</h2><p>Lost & Found Kampus membantu pelapor mencatat kehilangan atau penemuan barang. Petugas memverifikasi laporan dan meninjau klaim berdasarkan bukti kepemilikan.</p><a class="lf-button mt-4" href="{{ route('laporan.index') }}">Lihat laporan</a></section></x-app-layout>

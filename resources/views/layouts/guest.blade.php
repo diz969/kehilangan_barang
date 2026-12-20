@@ -1,30 +1,3 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="csrf-token" content="{{ csrf_token() }}">
-
-        <title>{{ config('app.name', 'Laravel') }}</title>
-
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
-
-        <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-    </head>
-    <body class="font-sans text-gray-900 antialiased">
-        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100">
-            <div>
-                <a href="/">
-                    <x-application-logo class="w-20 h-20 fill-current text-gray-500" />
-                </a>
-            </div>
-
-            <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg">
-                {{ $slot }}
-            </div>
-        </div>
-    </body>
-</html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="csrf-token" content="{{ csrf_token() }}"><title>Lost & Found Kampus</title>@vite(['resources/css/app.css','resources/js/app.js'])</head>
+<body class="lf-auth"><div class="lf-auth-side"><a class="lf-brand" href="{{ route('laporan.index') }}"><x-application-logo class="lf-logo"/><span>Lost & Found<small>KAMPUS</small></span></a><div class="lf-auth-message"><div class="lf-eyebrow">LAYANAN KAMPUS</div><h1>Barang hilang.<br>Harapan kembali.</h1><p>Laporkan barang hilang atau temuan dan ajukan klaim kepemilikan melalui petugas.</p></div><a class="lf-auth-back" href="{{ route('laporan.index') }}">← Lihat semua laporan</a></div><main class="lf-auth-main"><div class="lf-auth-card"><div class="lf-eyebrow">AKUN KAMPUS</div><h2>{{ request()->routeIs('register') ? 'Buat akun' : (request()->routeIs('login') ? 'Masuk ke akun' : 'Pengaturan akses') }}</h2><p class="lf-muted">Lost & Found Kampus</p><div class="lf-auth-form">{{ $slot }}</div></div></main></body></html>
